@@ -1,0 +1,341 @@
+:root {
+  --bg1: #12b76a;
+  --bg2: #1fd69a;
+  --dark: #0a5c3e;
+  --light: #ffffff;
+  --card: rgba(255, 255, 255, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Chelsea Market", "Comic Sans MS", cursive, sans-serif;
+  background: linear-gradient(180deg, var(--bg1), var(--bg2), var(--bg1));
+  background-attachment: fixed;
+  color: var(--light);
+  line-height: 1.6;
+}
+
+/* Navbar */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 28px 20px;
+    background: rgba(18,183,106,0.85);
+    backdrop-filter: blur(6px);
+}
+
+nav a {
+    color: var(--light);
+    text-decoration: none;
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 0 var(--dark);
+}
+
+nav a:hover {
+    color: var(--dark);
+    text-shadow: none;
+}
+
+section {
+    padding: 80px 8%;
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+}
+
+h2 {
+    color: var(--light);
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+}
+
+/* home */
+#home {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#home h1 {
+    color: var(--dark);
+    font-size: clamp(3rem,9rem,6rem);
+    line-height: 1.1;
+}
+
+#home p {
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+}
+
+/* ABOUT */
+.about-wrap {
+  display: flex;
+  flex-direction: row;        /* foto kiri, teks kanan */
+  align-items: center;
+  gap: 60px;
+}
+
+.foto {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.about-text {
+  flex: 1;
+  max-width: 700px;
+}
+
+#about .box {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 30px;
+}
+
+#about .box p {
+  margin-bottom: 18px;
+}
+
+/* SKILLS */
+.skills-box {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.skill img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: #fff;
+  padding: 6px;
+}
+
+/* CERTIFICATE */
+#certificate h2 {
+  text-align: center;
+}
+
+.cert-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;   /* sertifikat ketiga otomatis di tengah */
+  gap: 40px;
+}
+
+.cert {
+  width: calc(50% - 20px);   /* 2 per baris */
+  max-width: 460px;
+  margin: 0;                 /* hapus margin bawaan <figure> */
+  text-align: center;
+}
+
+.cert img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  margin-bottom: 12px;
+}
+
+.cert figcaption {
+  color: var(--light);
+  font-size: 1.1rem;
+}
+
+/* sertifikat ketiga di tengah */
+.cert:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* ===== Projects (green theme) ===== */
+#projects {
+  padding: 60px 20px;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#projects h2 {
+  color: #ffffff;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 40px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 28px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.project-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0d3b2a;
+  color: #f0fff8;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #a7f3d0, #34d399);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px;
+}
+
+.project-info h3 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.project-info p {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #d1fae5;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.project-tags span {
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(167, 243, 208, 0.15);
+  border: 1px solid rgba(167, 243, 208, 0.35);
+  color: #a7f3d0;
+}
+
+.project-link {
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0d3b2a;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.project-link:hover {
+  background: #a7f3d0;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .project-card img {
+    height: 160px;
+  }
+}
+
+/* CONTACT */
+#contact {
+  border-bottom: none;
+  text-align: center;
+}
+
+.contact-bar {
+  background: rgba(10, 92, 62, 0.35);
+  border-radius: 18px;
+  padding: 30px 20px;
+}
+
+.contact-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 60px;
+  margin-bottom: 18px;
+}
+
+.contact-bar a {
+  color: var(--light);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-bar a:hover {
+  text-decoration: underline;
+}
+
+.contact-row img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* RESPONSIVE (HP) */
+@media (max-width: 700px) {
+  nav { gap: 18px; }
+  nav a { font-size: 1.1rem; }
+  section { padding: 60px 5%; }
+  .cert { width: 100%; }
+  .skill { gap: 16px; }
+  .skill img { width: 60px; height: 60px; }
+
+  .about-wrap { flex-direction: column; gap: 30px; }
+  .foto { width: 220px; height: 293px; }
+}
+
